@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Minhas AMV Favoritas</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Rajdhani:wght@300;400;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --fire:#FF4500;
+  --gold:#FFD700;
+  --electric:#00CFFF;
+  --dark:#050810;
+  --surface:#0a0f1e;
+  --text:#e8eaf6;
+  --muted:#94a3b8;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+body{
+  background:linear-gradient(180deg,#020408,#0a0f1e);
+  color:var(--text);
+  font-family:'Rajdhani',sans-serif;
+}
+
+/* HEADER */
+header{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:2rem;
+  background:
+    radial-gradient(circle at top, rgba(255,69,0,0.2), transparent 40%),
+    radial-gradient(circle at bottom, rgba(0,207,255,0.12), transparent 40%);
+}
+
+.hero-title{
+  font-family:'Bebas Neue',cursive;
+  font-size:clamp(4rem,10vw,9rem);
+  line-height:.9;
+  background:linear-gradient(90deg,var(--gold),var(--fire));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero-sub{
+  margin-top:1rem;
+  color:var(--electric);
+  letter-spacing:.2em;
+}
+
+/* NAV */
+nav{
+  position:sticky;
+  top:0;
+  z-index:999;
+  background:rgba(5,8,16,.95);
+  backdrop-filter:blur(10px);
+  padding:1rem 2rem;
+  display:flex;
+  justify-content:center;
+  gap:1rem;
+  border-bottom:1px solid rgba(255,255,255,.08);
+}
+
+nav button{
+  background:none;
+  border:none;
+  color:var(--muted);
+  font-weight:700;
+  cursor:pointer;
+  padding:.6rem 1rem;
+  border-radius:8px;
+}
+
+nav button:hover{
+  color:white;
+  background:rgba(255,255,255,.05);
+}
+
+/* SECTION */
+section{
+  max-width:1400px;
+  margin:auto;
+  padding:4rem 2rem;
+}
+
+.section-title{
+  text-align:center;
+  font-family:'Bebas Neue',cursive;
+  font-size:clamp(2.5rem,5vw,4rem);
+  margin-bottom:3rem;
+}
+
+.section-title span{
+  color:var(--fire);
+}
+
+/* FILTER */
+.filter-bar{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:.7rem;
+  margin-bottom:3rem;
+}
+
+.filter-btn{
+  background:#111827;
+  color:var(--muted);
+  border:1px solid rgba(255,255,255,.08);
+  padding:.7rem 1.2rem;
+  border-radius:30px;
+  cursor:pointer;
+  font-weight:700;
+}
+
+.filter-btn.active,
+.filter-btn:hover{
+  color:white;
+  border-color:var(--fire);
+}
+
+/* GRID */
+.video-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:1.5rem;
+}
+
+.video-card{
+  background:rgba(255,255,255,.03);
+  border:1px solid rgba(255,255,255,.06);
+  border-radius:14px;
+  overflow:hidden;
+  transition:.3s;
+}
+
+.video-card:hover{
+  transform:translateY(-6px);
+  border-color:rgba(255,69,0,.4);
+}
+
+.video-card.hidden{
+  display:none;
+}
+
+/* THUMB */
+.video-thumb{
+  position:relative;
+  aspect-ratio:16/9;
+  overflow:hidden;
+}
+
+.thumb-link{
+  display:block;
+  width:100%;
+  height:100%;
+  position:relative;
+}
+
+.thumb-image{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .4s ease;
+}
+
+.video-card:hover .thumb-image{
+  transform:scale(1.08);
+}
+
+.thumb-overlay{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:linear-gradient(to top,rgba(0,0,0,.7),rgba(0,0,0,.2));
+}
+
+.play-btn{
+  width:70px;
+  height:70px;
+  border-radius:50%;
+  background:rgba(255,0,0,.85);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2rem;
+  color:white;
+}
+
+/* BADGES */
+.card-badges{
+  position:absolute;
+  top:.8rem;
+  left:.8rem;
+  display:flex;
+  gap:.4rem;
+  z-index:3;
+}
+
+.badge{
+  padding:.3rem .6rem;
+  border-radius:4px;
+  font-size:.65rem;
+  font-weight:700;
+}
+
+.badge-dragon{
+  background:orange;
+  color:black;
+}
+
+.badge-band{
+  background:var(--electric);
+  color:black;
+}
+
+/* BODY */
+.card-body{
+  padding:1.2rem;
+}
+
+.card-title{
+  font-size:1.1rem;
+  font-weight:700;
+  margin-bottom:.5rem;
+}
+
+.card-meta{
+  color:var(--muted);
+  font-size:.8rem;
+  display:flex;
+  flex-wrap:wrap;
+  gap:.4rem;
+}
+
+.dot{
+  width:4px;
+  height:4px;
+  background:var(--muted);
+  border-radius:50%;
+  align-self:center;
+}
+
+/* BUTTON */
+.card-play-bar{
+  margin-top:1rem;
+}
+
+.btn-youtube{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  width:100%;
+  text-decoration:none;
+  background:linear-gradient(90deg,#ff0000,#cc0000);
+  color:white;
+  padding:.8rem;
+  border-radius:8px;
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:.08em;
+}
+
+.btn-youtube:hover{
+  filter:brightness(1.1);
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:3rem 2rem;
+  color:var(--muted);
+  border-top:1px solid rgba(255,255,255,.08);
+  margin-top:3rem;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1 class="hero-title">Minhas AMV<br>Favoritas</h1>
+    <p class="hero-sub">Dragon Ball ⚡ Linkin Park ⚡ Skillet</p>
+  </div>
+</header>
+
+<nav>
+  <button onclick="scrollToSection('amvs')">AMVs</button>
+  <button onclick="scrollToSection('sobre')">Sobre</button>
+</nav>
+
+<section id="amvs">
+  <h2 class="section-title">Escolha sua <span>AMV</span></h2>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterCards('all', this)">Todos</button>
+    <button class="filter-btn" onclick="filterCards('goku', this)">Goku</button>
+    <button class="filter-btn" onclick="filterCards('vegeta', this)">Vegeta</button>
+    <button class="filter-btn" onclick="filterCards('gohan', this)">Gohan</button>
+    <button class="filter-btn" onclick="filterCards('linkin-park', this)">Linkin Park</button>
+    <button class="filter-btn" onclick="filterCards('skillet', this)">Skillet</button>
+  </div>
+
+  <div class="video-grid">
+
+    <!-- VIDEO 1 -->
+    <div class="video-card" data-tags="goku linkin-park">
+      <div class="video-thumb">
+        <div class="card-badges">
+          <span class="badge badge-dragon">Goku</span>
+          <span class="badge badge-band">Linkin Park</span>
+        </div>
+
+        <a href="https://www.youtube.com/watch?v=DvqsVNPfZKU&list=RDDvqsVNPfZKU&start_radio=1" target="_blank" class="thumb-link">
+          <img src="https://img.youtube.com/vi/MmAJq7BBN0A/maxresdefault.jpg"
+               onerror="this.src='https://img.youtube.com/vi/MmAJq7BBN0A/hqdefault.jpg'"
+               class="thumb-image"
+               alt="Linkin Park - What I've Done - Dragon Ball Z AMV">
+          <div class="thumb-overlay">
+            <div class="play-btn">▶</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="card-body">
+        <div class="card-title">DBZ · In The End — Goku vs Vegeta</div>
+        <div class="card-meta">
+          <span>Linkin Park</span><span class="dot"></span><span>Saga Sayajin</span>
+        </div>
+
+        <div class="card-play-bar">
+          <a href="https://www.youtube.com/watch?v=DvqsVNPfZKU" target="_blank" class="btn-youtube">Ver no YouTube</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIDEO 2 -->
+    <div class="video-card" data-tags="goku linkin-park">
+      <div class="video-thumb">
+        <div class="card-badges">
+          <span class="badge badge-dragon">Goku</span>
+          <span class="badge badge-band">Linkin Park</span>
+        </div>
+
+        <a href="https://www.youtube.com/watch?v=Xo4bljsW3do" target="_blank" class="thumb-link">
+          <img src="https://img.youtube.com/vi/Xo4bljsW3do/maxresdefault.jpg"
+               onerror="this.src='https://img.youtube.com/vi/Xo4bljsW3do/hqdefault.jpg'"
+               class="thumb-image"
+               alt="DBZ Numb">
+          <div class="thumb-overlay">
+            <div class="play-btn">▶</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="card-body">
+        <div class="card-title">DBZ · Numb — Goku SSJ</div>
+        <div class="card-meta">
+          <span>Linkin Park</span><span class="dot"></span><span>Saga Freeza</span>
+        </div>
+
+        <div class="card-play-bar">
+          <a href="https://www.youtube.com/watch?v=MmAJq7BBN0A&list=RDMmAJq7BBN0A&start_radio=1" target="_blank" class="btn-youtube">Ver no YouTube</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIDEO 3 -->
+    <div class="video-card" data-tags="gohan linkin-park">
+      <div class="video-thumb">
+        <div class="card-badges">
+          <span class="badge badge-dragon">Gohan</span>
+          <span class="badge badge-band">Linkin Park</span>
+        </div>
+
+        <a href="https://www.youtube.com/watch?v=JtjvFoJymtQ" target="_blank" class="thumb-link">
+          <img src="https://img.youtube.com/vi/JtjvFoJymtQ/maxresdefault.jpg"
+               onerror="this.src='https://img.youtube.com/vi/JtjvFoJymtQ/hqdefault.jpg'"
+               class="thumb-image"
+               alt="Gohan vs Cell">
+          <div class="thumb-overlay">
+            <div class="play-btn">▶</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="card-body">
+        <div class="card-title">Linkin Park - What I've Done - Dragon Ball Z AMV</div>
+        <div class="card-meta">
+          <span>Linkin Park</span><span class="dot"></span><span>Saga Cell</span>
+        </div>
+
+        <div class="card-play-bar">
+          <a href="https://www.youtube.com/watch?v=Xo4bljsW3do" target="_blank" class="btn-youtube">Ver no YouTube</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- VIDEO 4 -->
+    <div class="video-card" data-tags="vegeta skillet">
+      <div class="video-thumb">
+        <div class="card-badges">
+          <span class="badge badge-dragon">Vegeta</span>
+          <span class="badge badge-band">Skillet</span>
+        </div>
+
+        <a href="https://www.youtube.com/watch?v=YVIwneCNar4" target="_blank" class="thumb-link">
+          <img src="https://img.youtube.com/vi/YVIwneCNar4/maxresdefault.jpg"
+               onerror="this.src='https://img.youtube.com/vi/YVIwneCNar4/hqdefault.jpg'"
+               class="thumb-image"
+               alt="Vegeta Monster">
+          <div class="thumb-overlay">
+            <div class="play-btn">▶</div>
+          </div>
+        </a>
+      </div>
+
+      <div class="card-body">
+        <div class="card-title">DBZ · Monster — Vegeta</div>
+        <div class="card-meta">
+          <span>Skillet</span><span class="dot"></span><span>Majin Buu</span>
+        </div>
+
+        <div class="card-play-bar">
+          <a href="https://www.youtube.com/watch?v=6_sIblFnQ8M" target="_blank" class="btn-youtube">Ver no YouTube</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="sobre">
+  <h2 class="section-title">O que são <span>AMVs</span>?</h2>
+  <p style="max-width:800px;margin:auto;text-align:center;color:var(--muted);font-size:1.1rem;line-height:1.8;">
+    AMV significa Anime Music Video — edições de fãs que unem cenas épicas de anime com músicas marcantes.
+    Este site foi feito para reunir suas AMVs favoritas de Dragon Ball com visual profissional,
+    thumbnails reais e redirecionamento direto para o YouTube sem erros de reprodução.
+  </p>
+</section>
+
+<footer>
+  <p>Feito com ⚡ para fãs de Dragon Ball</p>
+</footer>
+
+<script>
+function filterCards(tag, btn){
+  const cards = document.querySelectorAll('.video-card');
+
+  cards.forEach(card=>{
+    const tags = card.dataset.tags;
+    if(tag === 'all' || tags.includes(tag)){
+      card.classList.remove('hidden');
+    } else {
+      card.classList.add('hidden');
+    }
+  });
+
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  if(btn) btn.classList.add('active');
+}
+
+function scrollToSection(id){
+  document.getElementById(id).scrollIntoView({
+    behavior:'smooth'
+  });
+}
+</script>
+
+</body>
+</html>
